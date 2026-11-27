@@ -1,0 +1,17 @@
+{
+  "name": "Flight T01 · DevFest SGU 2026 — Agentic 3D Studio",
+  "short_name": "Flight T01 3D",
+  "description": "Demo tương tác 3D Three.js + Gemini 4 + Antigravity 2.0 Swarm + WebMCP + Tháp Không Lưu Security cho GDGoC Saigon University DevFest 2026.",
+  "start_url": "/?tab=map",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

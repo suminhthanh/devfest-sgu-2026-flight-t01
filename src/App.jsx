@@ -177,6 +177,14 @@ export default function App() {
     });
   }, [flyToZone]);
 
+  // Sync document title per active demo tab for better SEO & browser tab clarity
+  useEffect(() => {
+    const current = TABS.find((t) => t.id === activeTab);
+    if (current) {
+      document.title = `${current.label} | Flight T01 · DevFest SGU 2026`;
+    }
+  }, [activeTab]);
+
   // Auto-start game if deep-linked directly to ?tab=game
   useEffect(() => {
     if (initQuery.tab === 'game') {

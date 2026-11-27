@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devfest-sgu-2026-flight-t01.web.app/sitemap.xml

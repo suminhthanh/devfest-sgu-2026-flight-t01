@@ -1,20 +1,21 @@
 # Flight T01 · DevFest SGU 2026 — Agentic 3D Studio
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/)
+[![Live Firebase Hosting](https://img.shields.io/badge/Live%20Demo-Firebase%20Hosting-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://devfest-sgu-2026-flight-t01.web.app/)
+[![GitHub Pages Mirror](https://img.shields.io/badge/Mirror-GitHub%20Pages-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL2%203D-000000?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 [![Gemini 4 API](https://img.shields.io/badge/Gemini%204-Hydrogen%20%26%20Neon-34A853?style=for-the-badge&logo=googlegemini)](https://ai.google.dev/)
 
 Bộ demo tương tác **100% Web Three.js + Antigravity 2.0 + Gemini 4 API** cho bài trình bày **Track 1 — GDGoC Saigon University · DevFest 2026**: *"Bản đồ hệ sinh thái Google trong kỷ nguyên Agentic — Build, Secure, Scale"* (Diễn giả: **Sử Minh Thành**, Co-lead GDG Cloud Da Nang).
 
-## Link mở nhanh từng chế độ Demo (Deep Links)
+## Link mở nhanh từng chế độ Demo (Firebase Hosting Deep Links)
 
-| Chế độ Demo | Khớp Slide | Link trực tuyến (Public) | Link Local Backup |
+| Chế độ Demo | Khớp Slide | Link trực tuyến (Firebase Hosting) | Link Local Backup |
 | :--- | :--- | :--- | :--- |
-| **01 · 3D Flight Map & Swarm** | Slide 07–08, 13–14 | [Mở 3D Flight Map](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/?tab=map) | `http://localhost:5173/?tab=map` |
-| **02 · Spatial Photo-to-3D** | Slide 06 (Agent Loop) | [Mở Spatial 3D](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/?tab=spatial) | `http://localhost:5173/?tab=spatial` |
-| **03 · WebMCP vs DOM Race** | Slide 16 (WebMCP) | [Mở WebMCP Race](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/?tab=webmcp) | `http://localhost:5173/?tab=webmcp` |
-| **04 · Tháp Không Lưu 3D & Security** | Slide 17–20 (Secure) | [Mở Tháp Không Lưu 3D](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/?tab=atc) | `http://localhost:5173/?tab=atc` |
-| **05 · Mini-Game Flight T01** | Swarm Live-Patch | [Chơi Mini-Game T01](https://suminhthanh.github.io/devfest-sgu-2026-flight-t01/?tab=game) | `http://localhost:5173/?tab=game` |
+| **01 · 3D Flight Map & Swarm** | Slide 07–08, 13–14 | [Mở 3D Flight Map](https://devfest-sgu-2026-flight-t01.web.app/?tab=map) | `http://localhost:5173/?tab=map` |
+| **02 · Spatial Photo-to-3D** | Slide 06 (Agent Loop) | [Mở Spatial 3D](https://devfest-sgu-2026-flight-t01.web.app/?tab=spatial) | `http://localhost:5173/?tab=spatial` |
+| **03 · WebMCP vs DOM Race** | Slide 16 (WebMCP) | [Mở WebMCP Race](https://devfest-sgu-2026-flight-t01.web.app/?tab=webmcp) | `http://localhost:5173/?tab=webmcp` |
+| **04 · Tháp Không Lưu 3D & Security** | Slide 17–20 (Secure) | [Mở Tháp Không Lưu 3D](https://devfest-sgu-2026-flight-t01.web.app/?tab=atc) | `http://localhost:5173/?tab=atc` |
+| **05 · Mini-Game Flight T01** | Swarm Live-Patch | [Chơi Mini-Game T01](https://devfest-sgu-2026-flight-t01.web.app/?tab=game) | `http://localhost:5173/?tab=game` |
 
 ## Hình ảnh minh họa 5 chế độ 3D
 

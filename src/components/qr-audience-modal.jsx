@@ -14,9 +14,9 @@ const QR_TARGETS = [
 
 export default function QrAudienceModal({ initialTab = 'game', onClose }) {
   const defaultBase =
-    typeof window !== 'undefined'
+    typeof window !== 'undefined' && !window.location.hostname.includes('localhost')
       ? `${window.location.origin}${window.location.pathname.replace(/\/$/, '')}`
-      : 'https://suminhthanh.github.io/devfest-sgu-2026-flight-t01';
+      : 'https://devfest-sgu-2026-flight-t01.web.app';
 
   const [selectedTab, setSelectedTab] = useState(initialTab);
   const [baseUrl, setBaseUrl] = useState(defaultBase);

@@ -31,13 +31,13 @@ const TABS = [
 const VALID_TABS = new Set(TABS.map((t) => t.id));
 
 function readInitialQuery() {
-  if (typeof window === 'undefined') return { tab: 'map', weather: 'day' };
+  if (typeof window === 'undefined') return { tab: 'map', weather: 'sunset' };
   const params = new URLSearchParams(window.location.search);
   const qTab = params.get('tab');
   const qWeather = params.get('weather');
   return {
     tab: VALID_TABS.has(qTab) ? qTab : 'map',
-    weather: WEATHER_MODES[qWeather] ? qWeather : 'day',
+    weather: WEATHER_MODES[qWeather] ? qWeather : 'sunset',
   };
 }
 

@@ -1,8 +1,9 @@
-// Playable 3D Mini-Game Controller: "Flight T01 — Dodge Bugs & Prompt Injections"
-// Supports live Antigravity Swarm hot-patches (Shield, Turbo, Boss Prompt-Injection Wall, Neon Sky)
+// Playable Photorealistic 3D Mini-Game Controller: "Flight T01 — Dodge Bugs & Prompt Injections"
+// Features crystal PBR Gemini Gems with bloom, hazard-striped Bug cubes, glowing corridor rings & energy shield
 
 import * as THREE from 'three';
 import { createStylizedJet } from './aircraft-atc-manager';
+import { createHazardStripeTexture } from './procedural-pbr-textures';
 import { playBugHit, playGemPickup, playShieldBlock } from '../services/sound-effects';
 
 const GEM_COLORS = [0x4285f4, 0xea4335, 0xfbbc04, 0x34a853];
@@ -18,29 +19,43 @@ export class FlightGameController {
     this.running = false;
     this.patches = { shield: false, turbo: false, bossWave: false };
     this.shieldCharges = 0;
+    this.hazardTex = createHazardStripeTexture();
 
     this.stats = { score: 0, gems: 0, blocked: 0, hp: 3, gameOver: false };
     this.playerPos = new THREE.Vector3(0, 7.5, 16);
 
-    // Player Jet T01
-    this.playerJet = createStylizedJet('#4285F4', 1.15);
-    this.playerJet.rotation.y = Math.PI; // Fly forward toward -Z skyline
+    // Sculpted Player Jet T01
+    this.playerJet = createStylizedJet('#4285F4', 1.18);
+    this.playerJet.rotation.y = Math.PI;
     this.playerJet.position.copy(this.playerPos);
     this.group.add(this.playerJet);
 
-    // Translucent Least-Privilege Shield sphere around player jet
+    // Translucent Hexagonal Least-Privilege Energy Shield
     this.shieldMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(2.5, 20, 20),
-      new THREE.MeshBasicMaterial({ color: 0x34a853, transparent: true, opacity: 0.25, wireframe: true })
+      new THREE.IcosahedronGeometry(2.55, 2),
+      new THREE.MeshStandardMaterial({
+        color: 0x4ade80,
+        emissive: 0x22c55e,
+        emissiveIntensity: 1.6,
+        transparent: true,
+        opacity: 0.38,
+        wireframe: true,
+      })
     );
     this.shieldMesh.visible = false;
     this.playerJet.add(this.shieldMesh);
 
-    // Glowing Flight Corridor Floor Markers
+    // Glowing Holographic Flight Corridor Rings
     for (let i = 0; i < 6; i++) {
       const gate = new THREE.Mesh(
-        new THREE.TorusGeometry(6.5, 0.08, 8, 28),
-        new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.22 })
+        new THREE.TorusGeometry(6.8, 0.09, 10, 40),
+        new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x38bdf8,
+          emissiveIntensity: 1.4,
+          transparent: true,
+          opacity: 0.45,
+        })
       );
       gate.position.set(0, 8, 12 - i * 16);
       this.group.add(gate);
@@ -91,15 +106,29 @@ export class FlightGameController {
       const col = GEM_COLORS[Math.floor(Math.random() * GEM_COLORS.length)];
       const mesh = new THREE.Mesh(
         new THREE.OctahedronGeometry(0.95, 0),
-        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.9, roughness: 0.2 })
+        new THREE.MeshPhysicalMaterial({
+          color: col,
+          emissive: col,
+          emissiveIntensity: 1.75,
+          roughness: 0.08,
+          metalness: 0.25,
+          clearcoat: 1.0,
+        })
       );
       mesh.position.set(x, y, z);
       this.group.add(mesh);
       this.entities.push({ kind: 'gem', mesh, radius: 1.7 });
     } else {
       const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1.85, 1.85, 1.85),
-        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.65, roughness: 0.3 })
+        new THREE.BoxGeometry(1.9, 1.9, 1.9),
+        new THREE.MeshPhysicalMaterial({
+          map: this.hazardTex,
+          emissive: new THREE.Color(0xdc2626),
+          emissiveIntensity: 0.75,
+          roughness: 0.25,
+          metalness: 0.65,
+          clearcoat: 0.8,
+        })
       );
       mesh.position.set(x, y, z);
       this.group.add(mesh);
@@ -108,16 +137,17 @@ export class FlightGameController {
   }
 
   spawnBossFirewall() {
-    // Giant red Prompt Injection firewall bar with a safe gap on one side
     const gapRight = Math.random() > 0.5;
     const mesh = new THREE.Mesh(
       new THREE.BoxGeometry(11.5, 4.2, 1.2),
-      new THREE.MeshStandardMaterial({
-        color: 0xdc2626,
-        emissive: 0xef4444,
-        emissiveIntensity: 0.85,
+      new THREE.MeshPhysicalMaterial({
+        map: this.hazardTex,
+        emissive: new THREE.Color(0xef4444),
+        emissiveIntensity: 1.5,
+        roughness: 0.2,
+        metalness: 0.5,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.9,
       })
     );
     mesh.position.set(gapRight ? -4.2 : 4.2, 7.5, -66);
@@ -139,18 +169,17 @@ export class FlightGameController {
     this.group.visible = visible;
     if (!visible) return;
 
-    // Chase camera right behind T01 jet
     camera.position.lerp(new THREE.Vector3(this.playerPos.x * 0.55, this.playerPos.y + 3.2, 26.5), Math.min(1, dt * 6));
     camera.lookAt(this.playerPos.x * 0.4, this.playerPos.y, -12);
 
     this.shieldMesh.visible = this.shieldCharges > 0;
     if (this.shieldMesh.visible) {
       this.shieldMesh.rotation.y = elapsed * 2.2;
+      this.shieldMesh.rotation.x = elapsed * 0.9;
     }
 
     if (!this.running || this.stats.gameOver) return;
 
-    // Player movement
     const moveSpeed = this.patches.turbo ? 17 : 12.5;
     let dx = 0;
     let dy = 0;
@@ -166,7 +195,6 @@ export class FlightGameController {
     this.playerJet.rotation.z = THREE.MathUtils.lerp(this.playerJet.rotation.z, dx * 0.45, dt * 8);
     this.playerJet.rotation.x = THREE.MathUtils.lerp(this.playerJet.rotation.x, dy * 0.25, dt * 8);
 
-    // Spawn gems & bug cubes
     const worldSpeed = this.patches.turbo ? 38 : 25;
     this.spawnTimer += dt;
     if (this.spawnTimer > (this.patches.turbo ? 0.42 : 0.62)) {
@@ -174,7 +202,6 @@ export class FlightGameController {
       this.spawnEntity();
     }
 
-    // Move & check collisions
     let statsChanged = false;
     for (let i = this.entities.length - 1; i >= 0; i--) {
       const e = this.entities[i];
@@ -218,7 +245,6 @@ export class FlightGameController {
         continue;
       }
 
-      // Passed player safely
       if (e.mesh.position.z > 24) {
         if (e.kind === 'boss') {
           this.stats.score += 500;
